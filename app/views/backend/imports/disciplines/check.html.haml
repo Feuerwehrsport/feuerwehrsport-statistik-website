@@ -23,7 +23,7 @@
                        class: 'form-select form-select-sm w-auto', 'aria-label': "Typ für #{team_name}"
           %button.btn.btn-outline-secondary.btn-sm{ type: 'submit' }= "#{team_name} anlegen"
 
-  = form_with url: backend_imports_disciplines_path, class: 'import-scores' do
+  = form_with url: backend_imports_disciplines_path, class: 'import-scores', data: { controller: 'import-lines' } do
     = render 'hidden_input'
     .table-responsive.import-check
       %table.table.table-sm.align-middle.mb-1
@@ -46,7 +46,9 @@
             - prefix = "lines[#{index}]"
             - duplicate_times = Array(line[:duplicate_times])
             %tr{ class: [line[:valid] ? 'valid-row' : 'invalid-row', ('duplicate-row' if duplicate_times.any?)] }
-              %td= check_box_tag "#{prefix}[valid]", '1', line[:valid], 'aria-label': "Zeile #{index + 1} eintragen", class: 'form-check-input'
+              %td
+                = check_box_tag "#{prefix}[valid]", '1', line[:valid], 'aria-label': "Zeile #{index + 1} eintragen",
+                                class: 'form-check-input', data: { action: 'import-lines#toggle' }
               - if show_people
                 - people = Array(line[:people])
                 - if line[:last_name].blank?

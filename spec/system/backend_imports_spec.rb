@@ -27,6 +27,31 @@ describe 'backend imports' do
     expect(Score.where(person:).pluck(:time)).to contain_exactly(1922, 1899)
   end
 
+  it 'skips an unchecked line without choosing its similar person' do
+    competition = create(:competition)
+    create(:single_discipline, :hb_male)
+    create(:team, name: 'FF Neustadt', shortcut: 'Neustadt')
+    person = create(:person, last_name: 'Meier', first_name: 'Alfred')
+    create(:person, last_name: 'Schulze', first_name: 'Anna')
+
+    sign_in(:admin)
+    visit backend_imports_path
+    select "#{competition.decorate.date} - #{competition.event.name} - #{competition.place.name}", from: 'Wettkampf'
+    find('a.discipline-hb-male').click
+
+    within('#import-discipline') do
+      fill_in 'Ergebnisse (eine Zeile pro Ergebnis, Spalten wie oben)',
+              with: "Meier\tAlfred\tFF Neustadt\t19,22\tD\nSchulze\tAnne\tFF Neustadt\t18,99\tD"
+      click_on 'Testen'
+      expect(page).to have_css('select.similar-people[required]')
+      uncheck 'lines[1][valid]'
+      expect(page).to have_css('select.similar-people:not([required])')
+      click_on 'Eintragen'
+    end
+    expect(page).to have_css('#competition-scores', text: '2')
+    expect(Score.pluck(:person_id, :time)).to contain_exactly([person.id, 1922], [person.id, Firesport::INVALID_TIME])
+  end
+
   it 'creates and selects a competition with a new place' do
     create(:event, name: 'D-Cup')
     create(:event, name: 'Pokallauf')
