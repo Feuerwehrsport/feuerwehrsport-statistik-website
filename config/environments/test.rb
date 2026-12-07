@@ -68,6 +68,8 @@ Rails.application.configure do
 
   config.caching = false
 
+  config.x.email_dns_check = false
+
   config.default_url_options = {
     host: 'test.host',
     port: 80,

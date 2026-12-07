@@ -35,7 +35,8 @@ module FeuerwehrsportStatistik
 
     config.active_record.belongs_to_required_by_default = false
 
-    config.x.email_validation = { mx: true }
+    # E-Mail-Adressen per DNS prüfen (MX-, A- oder AAAA-Eintrag), siehe EmailValidator
+    config.x.email_dns_check = true
     # anonymous login (ApiUser): store for challenges and rate limits, minimum seconds to answer the question
     config.x.api_login_store = ActiveSupport::Cache::FileStore.new(Rails.root.join('tmp/cache/api_login'))
     config.x.api_login_min_seconds = 3

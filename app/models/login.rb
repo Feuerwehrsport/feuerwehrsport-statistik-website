@@ -11,8 +11,8 @@ class Login < ApplicationRecord
 
   normalizes :email_address, :changed_email_address, with: ->(email) { email.strip.downcase }
 
-  validates :email_address, 'valid_email_2/email': true
-  validates :changed_email_address, 'valid_email_2/email': true, allow_blank: true
+  validates :email_address, email: true
+  validates :changed_email_address, email: true, allow_blank: true
   schema_validations
 
   scope :verified, -> { where.not(verified_at: nil) }

@@ -44,7 +44,6 @@ gem 'draper' # model decorators
 # validation
 gem 'activerecord_views' # save db views in code
 gem 'generated_schema_validations' # validate models by schema
-gem 'valid_email2' # validate emails
 
 group :development, :test do
   gem 'debug' # debugger
