@@ -5,7 +5,7 @@ require 'rails_helper'
 # Opens the most important pages in headless Chrome. Cuprite raises JavaScript errors (js_errors: true), so this
 # catches broken frontend code, e.g. after updating jQuery, Bootstrap or other assets.
 describe 'page smoke test' do
-  before { page.driver.browser.url_blacklist = [/openstreetmap/] }
+  before { page.driver.url_blocklist = [/openstreetmap/] }
 
   let!(:score) { create(:score) }
   let!(:participation) { create(:person_participation) }

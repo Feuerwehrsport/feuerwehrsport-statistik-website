@@ -6,7 +6,7 @@ describe 'teams features' do
   let(:team) { create(:team) }
   let(:team_without_geo_location) { create(:team, :without_geo_location) }
 
-  before { page.driver.browser.url_blacklist = [/openstreetmap/] }
+  before { page.driver.url_blocklist = [/openstreetmap/] }
 
   def within_dialog(&)
     within('dialog.contribution-dialog', &)

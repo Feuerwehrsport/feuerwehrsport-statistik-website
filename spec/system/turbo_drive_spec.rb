@@ -3,7 +3,7 @@
 require 'rails_helper'
 
 describe 'Turbo Drive' do
-  before { page.driver.browser.url_blacklist = [/openstreetmap/] }
+  before { page.driver.url_blocklist = [/openstreetmap/] }
 
   # set on the page; it survives Turbo visits, a full page load removes it
   def mark_page

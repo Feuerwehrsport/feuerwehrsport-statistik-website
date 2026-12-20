@@ -5,7 +5,7 @@ require 'rails_helper'
 describe 'places features' do
   let(:place) { create(:place) }
 
-  before { page.driver.browser.url_blacklist = [/openstreetmap/] }
+  before { page.driver.url_blocklist = [/openstreetmap/] }
 
   context 'when index' do
     it 'shows an overview' do
