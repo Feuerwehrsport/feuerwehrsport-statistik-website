@@ -13,3 +13,8 @@ production:
     class: DumpDatabaseJob
     priority: 20
     schedule: '42 3 * * *'
+
+  cleanup_api_login_store:
+    class: CleanupApiLoginStoreJob
+    priority: 50
+    schedule: '17 * * * *'
