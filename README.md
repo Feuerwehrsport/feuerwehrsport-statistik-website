@@ -87,6 +87,7 @@ bin/brakeman                 # statische Sicherheitsanalyse
 
 Mehrere Testläufe parallel brauchen getrennte Datenbanken: Mit `TEST_ENV_NUMBER=2` wird
 `feuerwehrsport-statistik-test2` verwendet (vorher `RAILS_ENV=test TEST_ENV_NUMBER=2 bin/rails db:create db:schema:load`).
+Der Port für die Systemspecs richtet sich ebenfalls danach (7787 + `TEST_ENV_NUMBER`).
 
 GitHub Actions führt RuboCop, bundler-audit und RSpec bei jedem Push aus (`.github/workflows/ci.yml`) und prüft
 zusätzlich täglich auf neue Sicherheitslücken (`.github/workflows/security.yml`).

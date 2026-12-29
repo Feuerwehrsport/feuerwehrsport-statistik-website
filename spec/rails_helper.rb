@@ -85,7 +85,7 @@ RSpec.configure do |config|
   config.before(type: :system) do
     Capybara.current_session # start capybara and puma before system spec
     Rails.configuration.default_url_options[:host] = '127.0.0.1'
-    Rails.configuration.default_url_options[:port] = 7787
+    Rails.configuration.default_url_options[:port] = Capybara.server_port
   end
   config.after(type: :system) do
     Rails.configuration.default_url_options[:host] = 'test.host'
@@ -96,10 +96,11 @@ RSpec.configure do |config|
 end
 
 Capybara.configure do |config|
-  config.app_host = 'http://127.0.0.1:7787'
+  # own port for each parallel test run, like the database name in config/database.yml
+  config.server_port = 7787 + ENV['TEST_ENV_NUMBER'].to_i
+  config.app_host = "http://127.0.0.1:#{config.server_port}"
   config.default_host = 'http://127.0.0.1'
   config.run_server = true
-  config.server_port = 7787
   config.disable_animation = true
 end
 Capybara.server = :puma, { Silent: true }
