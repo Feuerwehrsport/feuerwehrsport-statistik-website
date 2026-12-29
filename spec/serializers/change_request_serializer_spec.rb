@@ -9,7 +9,7 @@ RSpec.describe ChangeRequestSerializer do
   let(:admin_user) { create(:admin_user, :admin) }
   let(:file) do
     ActionDispatch::Http::UploadedFile.new(
-      tempfile: Rails.root.join('spec/fixtures/files/testfile.pdf').open, filename: 'testfile.pdf',
+      tempfile: file_fixture('testfile.pdf').open, filename: 'testfile.pdf',
       type: 'application/pdf'
     )
   end

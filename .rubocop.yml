@@ -385,6 +385,8 @@ RSpecRails/AvoidSetupHook:
   Enabled: true
 RSpecRails/FileFixture:
   Enabled: true
+  Exclude:
+  - spec/factories/**/*
 RSpecRails/HaveHttpStatus:
   Enabled: true
 RSpecRails/HttpStatusNameConsistency:
@@ -396,6 +398,8 @@ RSpecRails/MinitestAssertions:
 RSpecRails/NegationBeValid:
   Enabled: true
 RSpecRails/ReceivePerformLater:
+  Enabled: true
+RSpecRails/Timecop:
   Enabled: true
 RSpecRails/TravelAround:
   Enabled: true

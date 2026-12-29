@@ -7,7 +7,7 @@ describe ChangeRequest do
   let(:admin_user) { create(:admin_user) }
   let(:change_request) { described_class.new(content: { key: 'foo', data: { 'bar' => 1 } }) }
   let(:uploaded_file) do
-    Rack::Test::UploadedFile.new(Rails.root.join('spec/fixtures/files/testfile.png'), 'image/png')
+    Rack::Test::UploadedFile.new(file_fixture('testfile.png'), 'image/png')
   end
   let(:http_uploaded_file) do
     ActionDispatch::Http::UploadedFile.new(
@@ -96,7 +96,7 @@ describe ChangeRequest do
       expect(file.filename).to eq 'testfile.png'
       expect(file.original_filename).to eq 'testfile.png'
       expect(file.content_type).to eq 'image/png'
-      expect(file.read.b).to eq Rails.root.join('spec/fixtures/files/testfile.png').binread
+      expect(file.read.b).to eq file_fixture('testfile.png').binread
       expect(file.to_h).to eq(
         filename: 'testfile.png',
         content_type: 'image/png',

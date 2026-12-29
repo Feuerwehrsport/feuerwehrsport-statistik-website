@@ -27,7 +27,7 @@ RSpec.describe 'Backend::ImportRequests', login: :sub_admin do
   end
 
   describe 'POST create' do
-    let(:file) { Rack::Test::UploadedFile.new(Rails.root.join('spec/fixtures/files/testfile.pdf'), 'application/pdf') }
+    let(:file) { Rack::Test::UploadedFile.new(file_fixture('testfile.pdf'), 'application/pdf') }
     let(:import_request_params) do
       {
         url: 'http://foobar.com/test', place_id: place.id, event_id: event.id, date: '2013-09-21',
@@ -123,7 +123,7 @@ RSpec.describe 'Backend::ImportRequests', login: :sub_admin do
       it 'transfers all pdfs with the guessed disciplines' do
         import_request.update!(competition: nearby_competition)
         import_request.import_request_files.create!(
-          file: Rack::Test::UploadedFile.new(Rails.root.join('spec/fixtures/files/testfile.pdf'), 'application/pdf'),
+          file: Rack::Test::UploadedFile.new(file_fixture('testfile.pdf'), 'application/pdf'),
         )
         get "/backend/import_requests/#{import_request.id}"
         expect(response.body).to include('Alle 2 PDFs übertragen')

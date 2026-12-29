@@ -25,7 +25,7 @@ describe TeamLogoUploader do
   end
 
   it 'creates resized versions' do
-    uploader.store!(File.open(Rails.root.join('spec/fixtures/files/testfile.png')))
+    uploader.store!(File.open(file_fixture('testfile.png')))
 
     expect(uploader.path).to start_with File.join(upload_root, "uploads/teams/#{team.id}")
     expect(File).to exist(uploader.path)
