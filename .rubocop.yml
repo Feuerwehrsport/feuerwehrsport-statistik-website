@@ -307,6 +307,8 @@ RSpec/DuplicatedMetadata:
   Enabled: true
 RSpec/EmptyExampleGroup:
   Enabled: false
+RSpec/EmptyLineAfterSharedInclusion:
+  Enabled: true
 RSpec/EmptyMetadata:
   Enabled: true
 RSpec/EmptyOutput:
