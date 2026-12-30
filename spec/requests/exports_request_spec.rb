@@ -84,5 +84,67 @@ RSpec.describe 'Exports (xlsx, datatable json)' do
       expect(json_body).to include(recordsTotal: 1, recordsFiltered: 1)
       expect(json_body[:data].first.first).to eq "<a href=\"/people/#{female.id}\">Meyer</a>"
     end
+
+    it 'sorts by requested column and direction' do
+      create(:team)
+      create(:team, :mv)
+      order = { '0' => { column: '1', dir: 'asc' } }
+      get '/teams.json', params: datatable_params.merge(datatable: 'teams', order:)
+      names = json_body[:data].pluck(2)
+      expect(names.size).to eq 2
+
+      order['0'][:dir] = 'desc'
+      get '/teams.json', params: datatable_params.merge(datatable: 'teams', order:)
+      expect(json_body[:data].pluck(2)).to eq names.reverse
+    end
+
+    it 'limits length' do
+      stub_const('DatatableSupport::MAX_LENGTH', 1)
+      create(:team)
+      create(:team, :mv)
+      get '/teams.json', params: datatable_params.merge(datatable: 'teams', length: 1000)
+      expect(json_body).to include(recordsTotal: 2, recordsFiltered: 2)
+      expect(json_body[:data].size).to eq 1
+    end
+
+    describe 'missing or broken parameters' do
+      it 'responds with bad request if only datatable is given' do
+        { teams: 'teams', competitions: 'competitions', people: 'people_male' }.each do |path, datatable|
+          get "/#{path}.json", params: { datatable: }
+          expect(response).to have_http_status(:bad_request)
+        end
+      end
+
+      {
+        search: [nil, 'foo', { value: ['foo'] }, { value: "foo\0" }],
+        start: [nil, 'foo', -1, ['0']],
+        length: [nil, 'foo', 0, -1, ['10']],
+      }.each do |key, values|
+        values.each do |value|
+          it "responds with bad request for #{key}=#{value.inspect}" do
+            get '/teams.json', params: datatable_params.merge(datatable: 'teams', key => value).compact
+            expect(response).to have_http_status(:bad_request)
+            expect(response.body).to be_blank
+          end
+        end
+      end
+
+      [nil, 'foo', { '1' => { column: '0' } }, { '0' => 'foo' }, { '0' => { column: '99', dir: 'asc' } },
+       { '0' => { column: ['1'], dir: 'foo' } }].each do |order|
+        it "ignores order=#{order.inspect}" do
+          create(:team)
+          get '/teams.json', params: datatable_params.merge(datatable: 'teams', order:).compact
+          expect_json_response
+          expect(json_body[:data].size).to eq 1
+        end
+      end
+
+      it 'responds with not acceptable without or with unknown datatable' do
+        [{}, { datatable: 'foo' }, { datatable: ['teams'] }].each do |params|
+          get '/teams.json', params: datatable_params.merge(params)
+          expect(response).to have_http_status(:not_acceptable)
+        end
+      end
+    end
   end
 end
