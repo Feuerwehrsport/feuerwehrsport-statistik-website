@@ -56,7 +56,8 @@ RSpec.describe DebugJob do
       job.perform_now
       expect(sent_messages.count).to eq 1
       expect(sent_messages.first[:command]).to eq(
-        "/usr/bin/mail -s #{Shellwords.escape('Interesting log lines on myhost')} georf@georf.de",
+        "/usr/bin/mail -s #{Shellwords.escape('[feuerwehrsport-statistik] Interesting log lines on myhost')} " \
+        'georf@georf.de',
       )
       expect(sent_messages.first[:body]).to eq "Error in line 4\n"
       expect(sent_messages.first[:mode]).to eq 'w'
@@ -72,7 +73,8 @@ RSpec.describe DebugJob do
 
       expect(sent_messages.count).to eq 1
       expect(sent_messages.first[:command]).to eq(
-        "/usr/bin/mail -s #{Shellwords.escape('2 solid queue jobs failed on myhost')} georf@georf.de",
+        "/usr/bin/mail -s #{Shellwords.escape('[feuerwehrsport-statistik] 2 solid queue jobs failed on myhost')} " \
+        'georf@georf.de',
       )
       body = sent_messages.first[:body]
       errors = body.split("\n\n--NEXT--\n\n")

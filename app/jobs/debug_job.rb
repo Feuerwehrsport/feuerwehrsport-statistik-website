@@ -43,6 +43,7 @@ class DebugJob < ApplicationJob
   end
 
   def send_message(subject, message)
+    subject = "[feuerwehrsport-statistik] #{subject}"
     IO.popen(
       "/usr/bin/mail -s #{Shellwords.escape(subject)} #{Shellwords.escape(Rails.configuration.debug_email_address)}",
       'w',
